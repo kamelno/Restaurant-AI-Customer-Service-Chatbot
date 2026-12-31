@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ r.name }} · Ask us anything{% endblock %}
+{% block bodyclass %}page-chat{% endblock %}
+{% block body %}
+<div class="shell">
+  <aside class="brand">
+    <h1 class="brand-name">{{ r.name }}</h1>
+    <p class="brand-tag">{{ r.info.tagline }}</p>
+    <dl class="brand-facts">
+      <dt>Find us</dt><dd>{{ r.info.address }}</dd>
+      <dt>Call</dt><dd>{{ r.info.phone }}</dd>
+      <dt>Hours</dt>
+      <dd>{% for line in hours %}<span class="hrs">{{ line }}</span>{% endfor %}</dd>
+    </dl>
+  </aside>
+
+  <main class="chat" aria-label="Chat with {{ r.name }}">
+    <header class="chat-head">
+      <div>
+        <h2>Ask {{ r.name }}</h2>
+        <p class="mode mode-{{ ai_mode }}" id="mode-badge" data-mode="{{ ai_mode }}">
+          {% if ai_mode == 'openai' %}AI assistant{% else %}Demo mode: scripted replies, no AI{% endif %}
+        </p>
+      </div>
+      <button type="button" class="ghost" id="new-chat">New chat</button>
+    </header>
+
+    <div id="messages" class="messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+    <div id="typing" class="typing" hidden><span></span><span></span><span></span><b class="sr">Assistant is typing</b></div>
+    <p id="error" class="error" role="alert" hidden></p>
+    <div id="suggestions" class="chips" aria-label="Suggested replies"></div>
+
+    <form id="composer" class="composer" autocomplete="off">
+      <label for="input" class="sr">Your message</label>
+      <input id="input" type="text" maxlength="1000" placeholder="Ask about the menu, hours, or book a table" required>
+      <button type="submit" id="send">Send</button>
+    </form>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='js/chat.js') }}" defer></script>
+{% endblock %}

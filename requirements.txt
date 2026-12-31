@@ -1,0 +1,10 @@
+# Lower bounds are the versions the test suite was run against (Python 3.12).
+Flask>=3.1,<4
+Flask-SQLAlchemy>=3.1,<4
+Flask-Limiter>=3.5
+SQLAlchemy>=2.0
+openai>=1.40
+python-dotenv>=1.0
+tzdata>=2024.1
+gunicorn>=22.0
+pytest>=8.0

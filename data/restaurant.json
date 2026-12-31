@@ -1,0 +1,72 @@
+{
+  "_note": "SAMPLE DATA for a fictional restaurant. Replace with your client's real details; the app never invents anything outside this file.",
+  "restaurant": {
+    "name": "Tide & Table",
+    "tagline": "Coastal seafood and wood-fired plates",
+    "cuisine": "Seafood and Mediterranean",
+    "address": "14 Harbor Lane, Portside, CA 90210",
+    "phone": "+1 (555) 010-2040",
+    "email": "hello@tideandtable.example",
+    "website": "https://tideandtable.example",
+    "currency": "USD",
+    "timezone": "America/Los_Angeles"
+  },
+  "hours": {
+    "mon": null,
+    "tue": {"open": "12:00", "close": "21:30"},
+    "wed": {"open": "12:00", "close": "21:30"},
+    "thu": {"open": "12:00", "close": "21:30"},
+    "fri": {"open": "12:00", "close": "23:00"},
+    "sat": {"open": "11:00", "close": "23:00"},
+    "sun": {"open": "11:00", "close": "21:00"}
+  },
+  "delivery": {
+    "available": true,
+    "summary": "We deliver within 5 km of the restaurant. Delivery fee is $4.00, free for orders over $40. Typical delivery takes 35 to 50 minutes. Order by phone or through our website."
+  },
+  "payment_methods": ["Cash", "Visa", "Mastercard", "American Express", "Apple Pay", "Google Pay"],
+  "reservations": {
+    "max_party_size": 10,
+    "slot_minutes": 15,
+    "last_seating_before_close_minutes": 60,
+    "min_notice_minutes": 60,
+    "max_advance_days": 60,
+    "max_parties_per_slot": 4,
+    "policy": "Reservations are held for 15 minutes after the booked time. Parties of 8 or more may be asked for a deposit. Please call us to change a booking within 2 hours of the reservation time. Every request is confirmed by our team."
+  },
+  "faq": [
+    {"question": "Do you have vegetarian or vegan options?", "keywords": ["vegetarian", "vegan", "plant"], "answer": "Yes. Several dishes are marked vegetarian or vegan on our menu, and the kitchen can adapt some others. Ask me for vegetarian or vegan recommendations."},
+    {"question": "Do you accommodate allergies?", "keywords": ["allergy", "allergies", "allergic", "gluten", "nut", "nuts", "celiac"], "answer": "Our menu marks gluten-free items and dishes that contain nuts, but our kitchen handles all of these ingredients. For serious allergies please tell your server or call us on +1 (555) 010-2040 before ordering."},
+    {"question": "Is there parking?", "keywords": ["parking", "park", "valet"], "answer": "There is a public car park on Harbor Lane, a two-minute walk from the entrance. We do not offer valet parking."},
+    {"question": "Do you host private events?", "keywords": ["private", "event", "party", "birthday", "catering", "wedding"], "answer": "Yes, we can host groups for private events. Please email hello@tideandtable.example with the date and group size and our team will reply."},
+    {"question": "Are children welcome?", "keywords": ["kid", "kids", "child", "children", "highchair", "family"], "answer": "Children are very welcome. We have high chairs and a small kids' menu on request."},
+    {"question": "Do you allow pets?", "keywords": ["pet", "pets", "dog", "dogs"], "answer": "Well-behaved dogs are welcome on our outdoor terrace. Pets are not allowed inside the dining room."}
+  ],
+  "menu": [
+    {"category": "Starters", "items": [
+      {"id": "st-01", "name": "Charred Octopus", "description": "Grilled octopus, smoked paprika potatoes, lemon and parsley.", "price": 16.5, "available": true, "tags": ["gluten_free"]},
+      {"id": "st-02", "name": "Burrata and Heirloom Tomato", "description": "Creamy burrata, ripe tomatoes, basil oil and sourdough toast.", "price": 13.0, "available": true, "tags": ["vegetarian"]},
+      {"id": "st-03", "name": "Harbor Clam Chowder", "description": "Creamy clam chowder with smoked bacon and herbs.", "price": 11.0, "available": true, "tags": []},
+      {"id": "st-04", "name": "Crispy Calamari", "description": "Lightly fried calamari with spicy aioli.", "price": 12.5, "available": true, "tags": ["spicy"]},
+      {"id": "st-05", "name": "Roasted Beet Salad", "description": "Roasted beets, whipped goat cheese, walnuts and citrus.", "price": 10.5, "available": true, "tags": ["vegetarian", "gluten_free", "contains_nuts"]}
+    ]},
+    {"category": "Mains", "items": [
+      {"id": "mn-01", "name": "Grilled Sea Bass", "description": "Whole-fillet sea bass, fennel salad, salsa verde and charred lemon.", "price": 29.0, "available": true, "tags": ["gluten_free"]},
+      {"id": "mn-02", "name": "Seafood Linguine", "description": "House-made linguine with shrimp, mussels, clams, garlic and white wine.", "price": 26.0, "available": true, "tags": []},
+      {"id": "mn-03", "name": "Wood-Fired Lamb Chops", "description": "Herb-marinated lamb chops with roasted carrots and tzatziki.", "price": 32.0, "available": true, "tags": ["gluten_free"]},
+      {"id": "mn-04", "name": "Wild Mushroom Risotto", "description": "Creamy arborio rice with wild mushrooms, parmesan and thyme.", "price": 21.0, "available": true, "tags": ["vegetarian", "gluten_free"]},
+      {"id": "mn-05", "name": "Chickpea and Spinach Stew", "description": "Slow-cooked chickpeas, spinach, tomato and warm spices, served with rice.", "price": 17.0, "available": true, "tags": ["vegan", "vegetarian", "gluten_free", "spicy"]},
+      {"id": "mn-06", "name": "Lobster Roll", "description": "Maine-style lobster on a toasted brioche roll with fries.", "price": 34.0, "available": false, "tags": []}
+    ]},
+    {"category": "Desserts", "items": [
+      {"id": "ds-01", "name": "Olive Oil Cake", "description": "Moist olive oil cake with orange glaze and mascarpone.", "price": 9.0, "available": true, "tags": ["vegetarian"]},
+      {"id": "ds-02", "name": "Dark Chocolate Pot", "description": "Rich chocolate pot with sea salt and toasted hazelnuts.", "price": 9.5, "available": true, "tags": ["vegetarian", "gluten_free", "contains_nuts"]},
+      {"id": "ds-03", "name": "Lemon Sorbet", "description": "House-made lemon sorbet with fresh mint.", "price": 7.0, "available": true, "tags": ["vegan", "vegetarian", "gluten_free"]}
+    ]},
+    {"category": "Drinks", "items": [
+      {"id": "dr-01", "name": "Fresh Lemonade", "description": "Squeezed daily with mint.", "price": 4.5, "available": true, "tags": ["vegan", "vegetarian", "gluten_free"]},
+      {"id": "dr-02", "name": "Sparkling Elderflower", "description": "Non-alcoholic sparkling elderflower cordial.", "price": 5.0, "available": true, "tags": ["vegan", "vegetarian", "gluten_free"]},
+      {"id": "dr-03", "name": "House White Wine (glass)", "description": "Crisp Vermentino from the coast.", "price": 9.0, "available": true, "tags": ["vegan", "vegetarian"]}
+    ]}
+  ]
+}

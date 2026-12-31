@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Staff sign in · {{ "Restaurant" }}{% endblock %}
+{% block bodyclass %}page-admin{% endblock %}
+{% block body %}
+<main class="login">
+  <h1>Staff sign in</h1>
+  {% if not configured %}
+    <p class="error">Admin access is disabled. Set ADMIN_PASSWORD in the environment and restart the server.</p>
+  {% else %}
+    {% if error %}<p class="error" role="alert">Incorrect password.</p>{% endif %}
+    <form method="post" action="{{ url_for('web.admin_login') }}">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required autofocus autocomplete="current-password">
+      <button type="submit">Sign in</button>
+    </form>
+  {% endif %}
+  <p><a href="{{ url_for('web.index') }}">Back to the chat</a></p>
+</main>
+{% endblock %}

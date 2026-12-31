@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Reservations · {{ r.name }}{% endblock %}
+{% block bodyclass %}page-admin{% endblock %}
+{% block body %}
+<meta name="csrf-token" content="{{ csrf }}">
+<div class="admin">
+  <header class="admin-head">
+    <h1>Reservations</h1>
+    <form method="post" action="{{ url_for('web.admin_logout') }}"><button type="submit" class="ghost">Sign out</button></form>
+  </header>
+
+  <section class="stats" id="stats" aria-label="Reservation counts"></section>
+
+  <form class="filters" id="filters">
+    <label>Status
+      <select id="f-status">
+        <option value="">All</option><option>pending</option><option>confirmed</option>
+        <option>cancelled</option><option>completed</option><option>no_show</option>
+      </select>
+    </label>
+    <label>Date <input type="date" id="f-date"></label>
+    <label>Name or phone <input type="search" id="f-q" placeholder="Search"></label>
+    <button type="submit">Apply filters</button>
+    <button type="button" class="ghost" id="f-clear">Clear</button>
+  </form>
+
+  <p id="admin-error" class="error" role="alert" hidden></p>
+  <div class="table-wrap">
+    <table id="table">
+      <thead><tr><th>#</th><th>Date</th><th>Time</th><th>Guests</th><th>Name</th><th>Phone</th><th>Requests</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p id="empty" class="empty" hidden>No reservations match these filters.</p>
+  <nav class="pager"><button class="ghost" id="prev">Previous</button><span id="page-info"></span><button class="ghost" id="next">Next</button></nav>
+</div>
+<script src="{{ url_for('static', filename='js/admin.js') }}" defer></script>
+{% endblock %}
